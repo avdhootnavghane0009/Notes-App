@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Heading and dark mode button -->
+  <div class="top">
+    <h1>My Notes</h1>
+    <button id="themeBtn" onclick="toggleDarkMode()">Dark Mode</button>
+  </div>
+
+  <!-- Form to add or edit a note -->
+  <div class="box">
+    <h2 id="formHeading">Add a Note</h2>
+
+    <input type="text" id="noteTitle" placeholder="Title">
+    <textarea id="noteText" placeholder="Write your note here..."></textarea>
+
+    <label>Colour tag:
+      <select id="noteColor">
+        <option value="none">No colour</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="pink">Pink</option>
+        <option value="purple">Purple</option>
+        <option value="orange">Orange</option>
+      </select>
+    </label>
+
+    <label><input type="checkbox" id="notePinned"> Pin this note</label>
+
+    <div>
+      <button id="saveBtn" class="main-btn" onclick="saveNote()">Save Note</button>
+      <button id="cancelBtn" onclick="cancelEdit()" style="display:none">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Search and colour filter -->
+  <div class="box">
+    <input type="text" id="search" placeholder="Search notes..." oninput="showNotes()">
+    <label>Show colour:
+      <select id="filterColor" onchange="showNotes()">
+        <option value="all">All</option>
+        <option value="none">No colour</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="pink">Pink</option>
+        <option value="purple">Purple</option>
+        <option value="orange">Orange</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- All the notes are shown here -->
+  <div id="notesList"></div>
+  <p id="emptyMessage"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
